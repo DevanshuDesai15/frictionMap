@@ -4,7 +4,7 @@ const browser = await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:1440,height:1050}});
 const page=await context.newPage();
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
-await page.goto(process.env.TEST_URL || 'http://localhost:3000');
+await page.goto((process.env.TEST_URL || 'http://localhost:3000') + '/explore');
 await page.getByRole('heading',{name:'Get your security deposit back.'}).waitFor();
 await page.screenshot({path:'/tmp/frictionmap-desktop.png',fullPage:true});
 await page.getByRole('button',{name:'Prepare',exact:true}).click();
@@ -19,7 +19,7 @@ await page.getByRole('dialog').waitFor();
 await page.getByRole('button',{name:'Close',exact:true}).click();
 await page.getByRole('button',{name:'Journey',exact:true}).click();
 if(process.env.DEMO_TEST){
- const other=await context.newPage();await other.goto(process.env.TEST_URL);await other.getByText('Demo reports',{exact:true}).waitFor();
+ const other=await context.newPage();await other.goto(process.env.TEST_URL + '/explore');await other.getByText('Demo reports',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Share an experience'}).click();
  await page.getByLabel('What happened?').fill('Test report: waiting for confirmation');
  await page.getByLabel('Days spent at this step').fill('8');
