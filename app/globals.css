@@ -7,3 +7,5 @@
 dialog{overscroll-behavior:contain;overflow-y:auto}
 dialog .icon-button{min-width:44px;min-height:44px}
 @media(max-width:780px){dialog{padding:20px;max-height:90dvh}dialog input:not([type=checkbox]),dialog select,dialog textarea{font-size:16px}dialog .consent{min-height:44px}}
+
+.example-invite{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:16px;background:#fff8eb;border:1px dashed #d9b77f;border-radius:8px;font-size:12px}.example-invite p{margin:5px 0 0;font-size:11px}.example-invite a{color:#705020;font-weight:700;flex-shrink:0}@media(max-width:780px){.example-invite{align-items:flex-start;flex-direction:column}}

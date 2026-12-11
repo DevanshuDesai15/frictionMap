@@ -8,6 +8,8 @@ FrictionMap turns confusing real-world processes into step-by-step guides. It br
 
 Built for a 90-minute solo Builder Day challenge with **Next.js, TypeScript, and Supabase Postgres + Realtime**.
 
+Want to see the kinds of stories the app supports? [Explore six fictional example experiences](https://frictionmap-orcin.vercel.app/examples). These are separate from real reports and never affect live statistics.
+
 ## A concrete example
 
 You’ve moved out of a rental in Texas and are waiting for your security deposit. What should you have ready? Which step are you at? What can you check if the refund or deductions are unclear?
