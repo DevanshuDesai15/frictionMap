@@ -1,0 +1,37 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser = await chromium.launch({headless:true});
+const context=await browser.newContext({viewport:{width:1440,height:1050}});
+const page=await context.newPage();
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(process.env.TEST_URL || 'http://localhost:3000');
+await page.getByRole('heading',{name:'Get your security deposit back.'}).waitFor();
+await page.screenshot({path:'/tmp/frictionmap-desktop.png',fullPage:true});
+await page.getByRole('button',{name:'Prepare',exact:true}).click();
+await page.getByLabel('Lease and deposit receipt').check();
+await page.getByText('1 of 4 ready.',{exact:false}).waitFor();
+await page.getByRole('button',{name:'Resolve',exact:true}).click();
+await page.getByRole('heading',{name:'What helped someone move forward?'}).waitFor();
+await page.getByRole('button',{name:'Exceptions',exact:true}).click();
+await page.getByRole('heading',{name:'Different circumstances. Different turns.'}).waitFor();
+await page.getByRole('button',{name:'Share an experience'}).click();
+await page.getByRole('dialog').waitFor();
+await page.getByRole('button',{name:'Close',exact:true}).click();
+await page.getByRole('button',{name:'Journey',exact:true}).click();
+if(process.env.DEMO_TEST){
+ const other=await context.newPage();await other.goto(process.env.TEST_URL);await other.getByText('Demo reports',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Share an experience'}).click();
+ await page.getByLabel('What happened?').fill('Test report: waiting for confirmation');
+ await page.getByLabel('Days spent at this step').fill('8');
+ await page.getByLabel('I reviewed this report',{exact:false}).check();
+ await page.getByRole('button',{name:'Save demo experience',exact:true}).click();
+ await page.getByRole('status').waitFor();
+ await other.waitForFunction(()=>document.querySelector('.stats strong')?.textContent==='4');
+ await page.reload();await page.waitForFunction(()=>document.querySelector('.stats strong')?.textContent==='4');
+ console.log('Submission, persistence and cross-tab synchronization passed');
+}
+await page.setViewportSize({width:390,height:844});
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+await page.screenshot({path:'/tmp/frictionmap-mobile.png',fullPage:true});
+assert.deepEqual(errors,[]);console.log('Navigation, checklist, dialog, desktop and mobile checks passed');
+await browser.close();
