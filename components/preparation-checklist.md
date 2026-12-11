@@ -29,14 +29,10 @@ It's a `'use client'` component, so you can render it from a server or client pa
 - **Hydration:** the server renders everything unchecked, and saved progress loads after mount. Checked items may appear a moment after the page loads.
 - **Accessibility:** it uses native checkboxes with `<label>`s, so Tab, Shift+Tab and Space work. Descriptions are linked with `aria-describedby`. Progress is announced through a polite `role="status"` region. The `<progress>` bar's accessible name comes from the title and the count.
 
-## Swapping it into `/explore`
+## Integration
 
-The Prepare tab in `app/explore/page.tsx` has an inline checklist that is only kept for the current visit. Not changed here, because Codex owns that page. To switch it over, replace the `.map(...)` of `<label className="checklist">` and the "N of 4 ready" text with the usage above, using `processId` set to the process slug.
+The Prepare tab in `app/explore/page.tsx` uses this component with stable item IDs for the security-deposit process.
 
 ## Tests
 
-```bash
-npx tsx --test tests/preparation-checklist.test.tsx
-```
-
-This isn't part of `npm test` yet, because package files are off-limits on this branch. To include it, add the file to the `test` script.
+Run `npm test` to include the checklist tests alongside the application tests.
