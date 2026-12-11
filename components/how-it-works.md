@@ -1,0 +1,38 @@
+# HowItWorks
+
+`HowItWorks` is an animated walkthrough of the four FrictionMap steps: Prepare, Navigate, Resolve and Contribute. A marker moves along a simple road, the current step is highlighted, and each step has a short caption and a small example scene. It's a `'use client'` component with no props and no new dependencies. Animation is CSS transitions only.
+
+## Recommended placement
+
+Put it in the homepage's existing `#how-it-works` section in `app/page.tsx`, after the hero and before `#processes`. It replaces the static four-card `features` grid. The hero's "See how it works ↓" link and the header's "How it works" link already point to that anchor.
+
+```tsx
+import HowItWorks from '@/components/how-it-works';
+
+<section id="how-it-works" className={s.how}>
+  <HowItWorks />
+</section>
+```
+
+The component renders its own eyebrow and `<h2>`. When you swap it in, drop the section's current `sectionIntro` heading so the page doesn't show two headings. Once the grid is removed, the `features` array and the `.features`, `.feature`, `.featureTop`, `.featureHint` and `.orange`/`.blue`/`.purple` rules in `home.module.css` will be unused.
+
+## Behaviour
+
+- **Autoplay:** after hydration, it advances every 6 seconds and stops on the last step. It doesn't loop, and nothing moves in the background afterwards. **Pause** stops it. **Play** resumes, and if you're on the last step it starts again from step 1.
+- **User control wins:** clicking or keyboarding to a step pauses autoplay.
+- **Reduced motion:** autoplay doesn't start, and all transitions and the panel fade are turned off. What's left is a static version: the numbered step list (with every caption visible above 560px), plus the selected step's panel, which repeats that step's caption.
+- **Server render / no JS:** it renders paused on step 1, and all four captions are readable in the step list.
+- **Keyboard:** it follows the ARIA tabs pattern. Tab moves into the step list, the arrow keys move between steps (wrapping at the ends), and Home and End jump to the first and last step. Each panel is a `tabpanel` linked to its tab. A polite live region announces the step after user-driven changes, and stays silent while autoplaying.
+- **Content rules:**
+  - Every example scene is labelled **Example**, and a footnote says examples aren't real reports.
+  - The Resolve step shows **Official guidance** (solid forest edge, "Source-linked") next to **Community experience** (dashed amber edge, "Example", "Self-reported"). The distinction is spelled out in text, not shown only by colour.
+  - It contains no numbers or statistics, and a test enforces this.
+- **Layout:**
+  - **Above 860px:** step list beside the illustration.
+  - **860px and below:** the list becomes a 2×2 grid above the illustration.
+  - **560px and below:** the steps become a compact row of four numbered chips with names only, so the selected panel stays close to the controls. The panel shows each step's caption.
+- **No scroll hijacking:** it never scrolls or moves focus by itself.
+
+## Tests
+
+`tests/how-it-works.test.tsx` runs as part of `npm test`. It covers step order, keyboard mapping, tab/panel ARIA wiring, the static server render, the Example and official/community labels, and the absence of numbers.
