@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import { officialGuidance, publicAccounts, sourceReviewDate } from '@/lib/sourced-content';
+import styles from '../examples/page.module.css';
+
+export const metadata = {title:'Sources & public experiences | FrictionMap',description:'Official Texas security-deposit guidance and attributed public accounts, separate from FrictionMap submissions.'};
+export default function SourcesPage(){
+ return <main className={styles.page}>
+  <Link href="/explore" className={styles.back}>← Back to the live deposit guide</Link>
+  <div className={styles.label}>TEXAS RENTAL SECURITY DEPOSITS · SOURCED REFERENCES</div>
+  <h1>Check the guidance.<br/>Read others’ accounts.</h1>
+  <p className={styles.intro}>Official-source summaries and public personal accounts, with a link beside every entry. Reviewed {sourceReviewDate}.</p>
+  <aside className={styles.notice}><strong>Three different sources of information.</strong> Official guidance describes the rules. External accounts summarize public posts and are not independently verified. FrictionMap submissions are contributed directly in the live guide. None of the reference material below enters live report counts or statistics. <Link href="/examples">Fictional demos are separate too.</Link></aside>
+  <section aria-labelledby="official-heading"><h2 id="official-heading">Official guidance</h2><p>Checked against the linked official sources on {sourceReviewDate}. Summaries are general information, not legal advice; the original source and your circumstances matter.</p>
+   <div className={styles.grid}>{officialGuidance.map(item=><article className={styles.card} key={item.id}>
+    <div className={styles.meta}><span>OFFICIAL SOURCE</span><span>{item.publisher}</span></div>
+    <h3>{item.title}</h3><p className={styles.step}>Journey step: {item.step}</p><p>{item.summary}</p>
+    <a href={item.url} target="_blank" rel="noreferrer">Read {item.reference} ↗</a>
+   </article>)}</div>
+  </section>
+  <section aria-labelledby="accounts-heading" style={{marginTop:40}}><h2 id="accounts-heading">Publicly shared experiences</h2><p>Real public posts, not verified facts or FrictionMap submissions. These short editorial paraphrases reflect the authors’ accounts, not findings about any landlord. Outcomes are limited to what the reviewed posts establish. We do not reproduce identities, private details, or advice from commenters.</p>
+   <div className={styles.grid}>{publicAccounts.map(item=><article className={styles.card} key={item.id}>
+    <div className={styles.meta}><span>EXTERNAL ACCOUNT · UNVERIFIED</span><span>{item.publisher}</span></div>
+    <h3>{item.title}</h3><p className={styles.step}>Journey step: {item.step}</p><p>{item.summary}</p>
+    <p><strong>Reported outcome:</strong> {item.outcome}</p>
+    <p className={styles.step}>Source reviewed {sourceReviewDate}. Original posts may change or be removed.</p>
+    <a href={item.url} target="_blank" rel="noreferrer">Original post: {item.sourceTitle} ↗</a>
+   </article>)}</div>
+  </section>
+  <section className={styles.next}><h2>Have your own experience?</h2><p>Only reports submitted directly to FrictionMap contribute to its live community summaries.</p><Link href="/explore">Return to the live guide →</Link></section>
+ </main>;
+}

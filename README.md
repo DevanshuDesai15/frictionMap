@@ -10,6 +10,8 @@ Built for a 90-minute solo Builder Day challenge with **Next.js, TypeScript, and
 
 Want to see the kinds of stories the app supports? [Explore six fictional example experiences](https://frictionmap-orcin.vercel.app/examples). These are separate from real reports and never affect live statistics.
 
+[Browse sourced guidance and public experiences](https://frictionmap-orcin.vercel.app/sources): five official-source summaries and three attributed public accounts, reviewed December 11, 2026. External accounts are unverified editorial summaries, not user submissions, and never affect live statistics. Their original links and outcome limitations appear on every card.
+
 ## A concrete example
 
 You’ve moved out of a rental in Texas and are waiting for your security deposit. What should you have ready? Which step are you at? What can you check if the refund or deductions are unclear?
