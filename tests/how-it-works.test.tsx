@@ -14,7 +14,7 @@ registerHooks({
   },
 });
 
-const { default: HowItWorks, steps, stepForKey } = await import('../components/how-it-works');
+const { default: HowItWorks, steps, stepForKey, iso, STATION_X } = await import('../components/how-it-works');
 
 const render = (initialStep = 0) => renderToStaticMarkup(createElement(HowItWorks, { initialStep }));
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ');
@@ -66,5 +66,23 @@ test('shows no statistics', () => {
     // Strip step numbering (badges and "Step N of 4"); anything numeric left would be a statistic.
     const body = text(render(i).replace(/<span class="num"[^>]*>\d<\/span>/g, '')).replace(/step \d( of \d)?/gi, '');
     assert.doesNotMatch(body, /\d/, `step ${i + 1} contains a number`);
+  }
+});
+
+test('isometric projection is a 2:1 map view', () => {
+  assert.deepEqual(iso([0, 0, 0]), [0, 0]);
+  assert.deepEqual(iso([1, 0, 0]), [16, 8]);   // +x runs down-right
+  assert.deepEqual(iso([0, 1, 0]), [-16, 8]);  // +y runs down-left
+  assert.deepEqual(iso([0, 0, 1]), [0, -16]);  // +z goes straight up
+});
+
+test('the diorama is decorative and its marker sits on the active station', () => {
+  assert.equal(STATION_X.length, steps.length);
+  for (let i = 0; i < steps.length; i++) {
+    const html = render(i);
+    assert.match(html, /<svg[^>]*aria-hidden="true"/);
+    const [x, y] = iso([STATION_X[i], 1.6, 0]);
+    assert.ok(html.includes(`translate(${x}px, ${y}px)`), `marker at station ${i + 1}`);
+    assert.match(html, new RegExp(`stroke-dashoffset="${3 - i}"`));
   }
 });

@@ -118,113 +118,35 @@
   background-size: 28px 28px;
 }
 
-.road {
-  position: relative;
-  padding: 0 34px;
-  margin-bottom: 18px;
-}
-
-.track {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-  height: 64px;
-}
-/* Road band + dashed centre line */
-.track::before {
-  content: '';
-  position: absolute;
-  left: -34px;
-  right: -34px;
-  top: 50%;
-  height: 22px;
-  transform: translateY(-50%);
-  background: #e2e9db;
-  border-radius: 11px;
-}
-.track::after {
-  content: '';
-  position: absolute;
-  left: -20px;
-  right: -20px;
-  top: 50%;
-  border-top: 3px dashed #9fbea9;
-  transform: translateY(-50%);
-}
-
-/* Travelled section, from station 1 to the current station */
-.fill {
-  position: absolute;
-  z-index: 1;
-  left: 12.5%;
-  top: 50%;
-  height: 3px;
-  width: calc(var(--step) * 25%);
-  transform: translateY(-50%);
-  background: var(--forest);
-  transition: width .6s var(--ease);
+/* Isometric diorama (SVG). Stations, travelled stretch and marker move with the active step. */
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  margin: -4px 0 14px;
+  overflow: visible;
 }
 
 .station {
-  position: relative;
-  z-index: 2;
-  justify-self: center;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 2px solid #9fbea9;
-  background: #fff;
-  color: #5d8a6d;
-  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+  fill: #fff;
+  stroke: #9fbea9;
+  stroke-width: 1.4;
+  transition: fill .3s var(--ease), stroke .3s var(--ease);
 }
-.visited { background: var(--forest); border-color: var(--forest); color: #fff; }
-.current { border-color: var(--amber); color: #9b6526; box-shadow: 0 0 0 6px #e3bb7c55; }
+.visited { fill: var(--forest); stroke: var(--forest); }
+.current { fill: #fbe9cf; stroke: var(--amber); stroke-width: 2; }
 
-/* Moving marker: one track column wide, shifted a column per step. */
-.marker {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  top: -20px;
-  width: 25%;
-  display: flex;
-  justify-content: center;
-  transform: translateX(calc(var(--step) * 100%));
-  transition: transform .6s var(--ease);
-  pointer-events: none;
+/* pathLength=3 on the line, so a dash offset of (3 - step) reveals one segment per step. */
+.travelled {
+  stroke: var(--forest);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 3 3;
+  transition: stroke-dashoffset .6s var(--ease);
 }
-.marker > span {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  background: var(--forest);
-  color: #fff;
-  box-shadow: 0 3px 8px #21402f33;
-}
-.marker svg { transform: rotate(45deg); }
 
-.pin {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  transform: translateY(-50%);
-  background: #fff;
-  color: var(--forest);
-  box-shadow: 0 2px 6px #294b3514;
-}
-.start { left: 0; }
-.end { right: 0; background: var(--forest); color: #fff; }
+.marker { transition: transform .6s var(--ease); }
 
 .panel {
   background: #fff;
@@ -329,16 +251,12 @@
   .tabText strong { font-size: 10.5px; margin-top: 0; letter-spacing: -.1px; }
   .tabText > span { display: none; }
   .stage { padding: 14px 12px; }
-  .road { padding: 0 26px; }
-  .track::before { left: -26px; right: -26px; }
-  .station { width: 30px; height: 30px; }
-  .station svg { width: 14px; height: 14px; }
   .panel { padding: 16px 14px; }
   .split { grid-template-columns: 1fr; }
 }
 
 /* Static version: no movement at all; the highlighted step, list and panel still tell the story. */
 @media (prefers-reduced-motion: reduce) {
-  .tab, .fill, .station, .marker { transition: none; }
+  .tab, .travelled, .station, .marker { transition: none; }
   .panel { animation: none; }
 }

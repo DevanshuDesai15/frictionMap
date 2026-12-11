@@ -1,6 +1,6 @@
 # HowItWorks
 
-`HowItWorks` is an animated walkthrough of the four FrictionMap steps: Prepare, Navigate, Resolve and Contribute. A marker moves along a simple road, the current step is highlighted, and each step has a short caption and a small example scene. It's a `'use client'` component with an optional initialStep prop and no new dependencies. Animation is CSS transitions only.
+`HowItWorks` is an animated walkthrough of the four FrictionMap steps: Prepare, Navigate, Resolve and Contribute. An isometric SVG diorama (a small sage map model) shows the route: a pin glides between four stations, the travelled stretch fills in forest green, and the current station is highlighted amber. Each station has a landmark: a document stack (Prepare), a signpost and a traffic cone marking friction (Navigate), an official building with a forest roof beside a community house with a dashed speech bubble (Resolve), and a notice board of notes (Contribute). The current step is also highlighted in the step list, and each step has a short caption and a small example scene. It's a `'use client'` component with an optional initialStep prop and no new dependencies. Animation is CSS transitions only.
 
 ## Homepage integration
 
@@ -15,6 +15,16 @@ import HowItWorks from '@/components/how-it-works';
 ```
 
 The component renders its own eyebrow and `<h2>`. When you swap it in, drop the section's current `sectionIntro` heading so the page doesn't show two headings. Once the grid is removed, the `features` array and the `.features`, `.feature`, `.featureTop`, `.featureHint` and `.orange`/`.blue`/`.purple` rules in `home.module.css` will be unused.
+
+## Illustration
+
+The diorama is plain SVG drawn by a few helpers in `how-it-works.tsx`. There are no images and no dependencies, and it renders on the server.
+
+- `iso([x, y, z])` is a 2:1 isometric projection: +x runs down-right, +y down-left and +z up, at 16px per map tile.
+- `Box` draws the three faces a viewer sees, each in its own tone (top lightest, right face darkest).
+- `Roof` draws a gable roof, and `Tree` a lollipop tree.
+- To move or add a landmark, change its map coordinates. Back-row items (y < 1.2) are drawn before the road, and front-row items (y > 2) after it, so overlaps come out in the right order.
+- The SVG is `aria-hidden`: the step list and panels carry all of the meaning. The official/community distinction in the drawing (forest roof vs amber roof with a dashed bubble) only echoes the labelled cards in the Resolve panel.
 
 ## Behaviour
 
