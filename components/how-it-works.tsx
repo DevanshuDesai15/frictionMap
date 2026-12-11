@@ -49,7 +49,7 @@ function Scene({ index }: { index: number }) {
           <ol className={styles.journey}>
             <li>Move out and return keys</li>
             <li>Send forwarding address</li>
-            <li className={styles.stuck}>Wait for refund or itemized list<span>Often reported as a sticking point</span></li>
+            <li className={styles.stuck}>Wait for refund or itemized list<span>Example bottleneck: waiting for a response</span></li>
           </ol>
         </div>
       );
@@ -88,11 +88,6 @@ export default function HowItWorks({ initialStep = 0 }: { initialStep?: number }
   const [playing, setPlaying] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Autoplay only after hydration, and never when the user prefers reduced motion.
-  useEffect(() => {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
-  }, []);
-
   // Advance once through the sequence, then stop on the last step.
   useEffect(() => {
     if (!playing) return;
@@ -130,7 +125,7 @@ export default function HowItWorks({ initialStep = 0 }: { initialStep?: number }
       </div>
 
       <div className={styles.layout}>
-        <div role="tablist" aria-label="Walkthrough steps" aria-orientation="vertical" className={styles.tabs} onKeyDown={onKeyDown}>
+        <div role="tablist" aria-label="Walkthrough steps" aria-orientation="vertical" className={styles.tabs} onKeyDown={onKeyDown} onFocus={()=>setPlaying(false)}>
           {steps.map((s, i) => (
             <button
               key={s.name}

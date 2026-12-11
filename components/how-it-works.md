@@ -1,10 +1,10 @@
 # HowItWorks
 
-`HowItWorks` is an animated walkthrough of the four FrictionMap steps: Prepare, Navigate, Resolve and Contribute. A marker moves along a simple road, the current step is highlighted, and each step has a short caption and a small example scene. It's a `'use client'` component with no props and no new dependencies. Animation is CSS transitions only.
+`HowItWorks` is an animated walkthrough of the four FrictionMap steps: Prepare, Navigate, Resolve and Contribute. A marker moves along a simple road, the current step is highlighted, and each step has a short caption and a small example scene. It's a `'use client'` component with an optional initialStep prop and no new dependencies. Animation is CSS transitions only.
 
-## Recommended placement
+## Homepage integration
 
-Put it in the homepage's existing `#how-it-works` section in `app/page.tsx`, after the hero and before `#processes`. It replaces the static four-card `features` grid. The hero's "See how it works ↓" link and the header's "How it works" link already point to that anchor.
+Integrated in the homepage's existing `#how-it-works` section in `app/page.tsx`, after the hero and before `#processes`. It replaces the static four-card `features` grid. The hero's "See how it works ↓" link and the header's "How it works" link already point to that anchor.
 
 ```tsx
 import HowItWorks from '@/components/how-it-works';
@@ -18,9 +18,9 @@ The component renders its own eyebrow and `<h2>`. When you swap it in, drop the 
 
 ## Behaviour
 
-- **Autoplay:** after hydration, it advances every 6 seconds and stops on the last step. It doesn't loop, and nothing moves in the background afterwards. **Pause** stops it. **Play** resumes, and if you're on the last step it starts again from step 1.
+- **Autoplay:** after the visitor presses Play, it advances every 6 seconds and stops on the last step. It doesn't loop, and nothing moves in the background afterwards. **Pause** stops it. **Play** resumes, and if you're on the last step it starts again from step 1.
 - **User control wins:** clicking or keyboarding to a step pauses autoplay.
-- **Reduced motion:** autoplay doesn't start, and all transitions and the panel fade are turned off. What's left is a static version: the numbered step list (with every caption visible above 560px), plus the selected step's panel, which repeats that step's caption.
+- **Reduced motion:** playback starts paused, and all transitions and the panel fade are turned off. What's left is a static version: the numbered step list (with every caption visible above 560px), plus the selected step's panel, which repeats that step's caption.
 - **Server render / no JS:** it renders paused on step 1, and all four captions are readable in the step list.
 - **Keyboard:** it follows the ARIA tabs pattern. Tab moves into the step list, the arrow keys move between steps (wrapping at the ends), and Home and End jump to the first and last step. Each panel is a `tabpanel` linked to its tab. A polite live region announces the step after user-driven changes, and stays silent while autoplaying.
 - **Content rules:**
