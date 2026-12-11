@@ -25,12 +25,12 @@ FrictionMap helps you:
 | **Resolve** | See actions contributors tried alongside their reported outcomes. |
 | **Exceptions** | Understand circumstances that can change the route, with official guidance distinguished from personal reports. |
 
-**Available today:** residential security-deposit recovery in Texas, United States. Other processes are part of the vision; shopping returns and order refunds are not supported by this guide.
+**Available today:** Texas security-deposit recovery, Texas rental repairs, and US delayed online-order refunds. Choose a problem on the homepage or switch guides in Explore.
 
 ## Try it in one minute
 
 1. Open the [live homepage](https://frictionmap-orcin.vercel.app/) and watch the animated map or explore the four-step walkthrough.
-2. Choose **Explore the deposit guide**. Select a journey step to see its guidance and reports.
+2. Choose **Choose your problem**, then open a guide. Select a journey step to see its guidance and reports.
 3. Open **Prepare**, check an item, then return later—the checklist remembers your progress on the same browser.
 4. Explore **Resolve** and **Exceptions** to see how experiences and official guidance are presented separately.
 5. If you have a relevant experience, choose **Share an experience**, review your report, and publish it. You do not need to create an account manually.
@@ -43,7 +43,7 @@ New reports update the shared journey summaries through Supabase Realtime. You c
 
 Official websites explain requirements. Personal experiences show where a process became confusing, what someone tried, and what happened next. FrictionMap organizes both around the same journey while keeping their sources clear.
 
-- **Source-linked guidance:** official summaries link to the [Texas State Law Library](https://guides.sll.texas.gov/landlord-tenant-law/security-deposits). Reviewed December 10, 2026.
+- **Source-linked guidance:** official summaries link to the [Texas State Law Library](https://guides.sll.texas.gov/landlord-tenant-law/security-deposits). Reviewed December 11, 2026.
 - **Honest community data:** zero reports means zero reports. Illustrations are labeled as examples and never counted as real community statistics.
 - **Live summaries:** report counts, median reported time at a step, and reported resolutions are calculated from the latest 1,000 reports.
 - **No promises about outcomes:** experiences are self-reported. Step time is not total process duration, and resolved-report counts are not population success rates.
@@ -126,3 +126,15 @@ To deploy your own copy, import the repository into Vercel as a Next.js project 
 For an existing database created with the original setup, apply [`supabase/review-fixes.sql`](supabase/review-fixes.sql) once. Fresh projects need only the updated `setup.sql`. The review fixes are already applied to the hosted FrictionMap database.
 
 See [`CONTEXT.md`](CONTEXT.md) for the development handoff and implementation history.
+
+### Choose a problem
+
+- [Texas security-deposit recovery](https://frictionmap-orcin.vercel.app/explore?process=texas-security-deposit)
+- [Texas rental repairs](https://frictionmap-orcin.vercel.app/explore?process=texas-rental-repairs)
+- [US delayed online-order refunds](https://frictionmap-orcin.vercel.app/explore?process=us-online-order-refund)
+
+Each guide has five journey steps, its own preparation checklist, scoped submissions and statistics, and linked official guidance. Public accounts appear beside relevant steps and on the guide’s sources page. They are attributed, unverified personal accounts—not submissions or statistical observations. One marketplace account has no stated location and is explicitly labeled as a platform example, not evidence of US legal eligibility. New guides start with zero community reports until users contribute.
+
+Repair guidance comes from the Texas State Law Library; online-order guidance comes from the FTC and concerns delayed shipment/non-delivery of goods, not every return or quality dispute. Sources reviewed December 11, 2026. Summaries are general information; consult the originals for conditions and exceptions.
+
+Existing database installations: apply `supabase/multiple-processes.sql` once before deploying this version. It expands allowed process identifiers and permits authenticated users to supply `process_id`; existing reports and row-level security remain intact. Fresh installations use the updated `supabase/setup.sql`.

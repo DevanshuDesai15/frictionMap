@@ -4,7 +4,7 @@ begin;
 create table public.experiences (
  id uuid primary key default gen_random_uuid(),
  user_id uuid not null default auth.uid() references auth.users(id),
- process_id text not null default 'texas-security-deposit' check (process_id = 'texas-security-deposit'),
+ process_id text not null default 'texas-security-deposit' check (process_id in ('texas-security-deposit','texas-rental-repairs','us-online-order-refund')),
  step integer not null check (step between 0 and 4),
  days integer not null check (days between 0 and 3650),
  obstacle text not null check (char_length(trim(obstacle)) between 5 and 500),
@@ -16,7 +16,7 @@ create table public.experiences (
 alter table public.experiences enable row level security;
 -- Deliberately public reports; never collect names, addresses, or account details.
 grant select on public.experiences to anon, authenticated;
-grant insert (step, days, obstacle, resolution, exception, outcome) on public.experiences to authenticated;
+grant insert (process_id,step, days, obstacle, resolution, exception, outcome) on public.experiences to authenticated;
 create policy "Public reports are readable" on public.experiences for select to anon, authenticated using (true);
 create policy "Contributors submit their own reports" on public.experiences for insert to authenticated with check ((select auth.uid()) = user_id);
 create index experiences_process_created on public.experiences(process_id, created_at desc);
