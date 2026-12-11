@@ -1,29 +1,106 @@
 # FrictionMap
 
-Community-powered navigation for real-world processes. A Builder Day MVP covering preparation, journeys and bottlenecks, resolution pathways, and exceptions.
+**Know what to prepare, where you might get stuck, and what to try next.**
 
-## Run
+FrictionMap turns confusing real-world processes into step-by-step guides. It brings together source-linked official guidance and community experiences, so you can understand both the requirements and what happened to people going through the process.
+
+**[Try the live app →](https://frictionmap-orcin.vercel.app/)** · **[Open the deposit guide →](https://frictionmap-orcin.vercel.app/explore)**
+
+Built for a 90-minute solo Builder Day challenge with **Next.js, TypeScript, and Supabase Postgres + Realtime**.
+
+## A concrete example
+
+You’ve moved out of a rental in Texas and are waiting for your security deposit. What should you have ready? Which step are you at? What can you check if the refund or deductions are unclear?
+
+FrictionMap helps you:
+
+| View | What you can do |
+| --- | --- |
+| **Prepare** | Use a checklist for your lease, receipt, photos, and forwarding address. Progress stays saved in your browser. |
+| **Journey** | Explore five stages from preparing for move-out to resolving the deposit. Read official-source summaries and community reports for each stage. |
+| **Resolve** | See actions contributors tried alongside their reported outcomes. |
+| **Exceptions** | Understand circumstances that can change the route, with official guidance distinguished from personal reports. |
+
+**Available today:** residential security-deposit recovery in Texas, United States. Other processes are part of the vision; shopping returns and order refunds are not supported by this guide.
+
+## Try it in one minute
+
+1. Open the [live homepage](https://frictionmap-orcin.vercel.app/) and watch the animated map or explore the four-step walkthrough.
+2. Choose **Explore the deposit guide**. Select a journey step to see its guidance and reports.
+3. Open **Prepare**, check an item, then return later—the checklist remembers your progress on the same browser.
+4. Explore **Resolve** and **Exceptions** to see how experiences and official guidance are presented separately.
+5. If you have a relevant experience, choose **Share an experience**, review your report, and publish it. You do not need to create an account manually.
+
+New reports update the shared journey summaries through Supabase Realtime. You can open the guide on a second device to see updates without reloading.
+
+**Please use the live app for genuine, relevant experiences only.** For test submissions, use the local demo described below. Public reports should never include names, addresses, account numbers, or other private information.
+
+## What makes it useful
+
+Official websites explain requirements. Personal experiences show where a process became confusing, what someone tried, and what happened next. FrictionMap organizes both around the same journey while keeping their sources clear.
+
+- **Source-linked guidance:** official summaries link to the [Texas State Law Library](https://guides.sll.texas.gov/landlord-tenant-law/security-deposits). Reviewed December 10, 2026.
+- **Honest community data:** zero reports means zero reports. Illustrations are labeled as examples and never counted as real community statistics.
+- **Live summaries:** report counts, median reported time at a step, and reported resolutions are calculated from the latest 1,000 reports.
+- **No promises about outcomes:** experiences are self-reported. Step time is not total process duration, and resolved-report counts are not population success rates.
+
+FrictionMap is an independent project providing general information, not an official service or legal advice.
+
+## Run locally — no credentials needed
+
+Use Node.js 22.15+ or a newer supported LTS release and npm. The test suite uses Node’s module hooks.
 
 ```sh
-npm install
+git clone https://github.com/DevanshuDesai15/frictionMap.git
+cd frictionMap
+npm ci
 npm run dev
 ```
 
-Without environment variables the app runs a clearly labeled local demo. Demo submissions persist in localStorage and synchronize between tabs of the same browser. They are never sent to Supabase.
+Open [localhost:3000](http://localhost:3000).
 
-## Connect Supabase
+With the Supabase environment variables unset, the app runs in **clearly labeled demo mode**. Fictional examples and test submissions stay in browser localStorage, persist across visits, and synchronize between tabs of that browser. They are never sent to Supabase.
 
-1. Use a fresh Supabase project and run `supabase/setup.sql` once in its SQL editor.
-2. Enable anonymous sign-ins under Authentication → Sign In / Providers.
-3. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key. Never put a secret/service-role key in a NEXT_PUBLIC variable.
-4. Restart Next.js. The app should show “Live updates” and zero real reports initially.
-5. Open two browsers/devices. Submit a report in one; the other should update without reload.
+## Connect your own Supabase project
 
-All reports are intentionally public. The form asks contributors to exclude private information. RLS permits public reads and authenticated, owner-bound inserts only. The browser never receives administrative credentials. Reporter account IDs are not publicly selectable. Account deletion removes the ownership link while preserving reports. The SQL aggregate view is security-invoker; it is reserved for future all-time analysis and is not used by the latest-1,000-report UI. No demo data is inserted into the database.
+1. Create a Supabase project and run [`supabase/setup.sql`](supabase/setup.sql) once in its SQL Editor.
+2. Under **Authentication → Sign In / Providers**, enable **Allow anonymous sign-ins** and save.
+3. Copy the environment template:
 
-The UI summarizes the latest 1,000 reports, clearly labeled. Reported step time is not total process duration; resolved counts are not population success rates. Realtime events are batched within 500 ms before refetching, with a 15-second fallback refresh. Stale fetches cannot overwrite newer snapshots or successful publications. Deploying to a wider audience should add moderation, reporting/removal tooling, and anonymous-auth abuse protection/CAPTCHA.
+   ```sh
+   cp .env.example .env.local
+   ```
 
-## Validate
+4. Set your project values:
+
+   ```dotenv
+   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+   ```
+
+5. Restart the development server. The guide should connect to your project, show **Live updates**, and initially have no community reports.
+6. In your own test project, submit a test experience and check that a second browser receives the update.
+
+Use a **publishable key**, never a secret or service-role key, in these browser-visible variables. Do not commit `.env.local`.
+
+If publishing reports that guest sign-in is disabled, confirm that anonymous sign-ins are enabled and saved in the **same Supabase project** as your configured URL.
+
+## How it is built
+
+| Part | Implementation |
+| --- | --- |
+| Homepage and guide | Next.js App Router, React, TypeScript, CSS Modules and custom CSS |
+| Experience storage | Supabase Postgres with row-level security |
+| Contribution identity | Supabase anonymous authentication |
+| Live updates | Supabase Realtime, batched refreshes, and a 15-second fallback refresh |
+| Saved preparation | Browser localStorage, scoped to the process |
+| Hosting | Vercel, deployed from GitHub |
+
+Public readers can access report content, but not reporter account IDs. Inserts require authentication and are bound to the current user. Account deletion removes the ownership link while preserving reports. Stale fetches cannot overwrite a successful publication or a newer response.
+
+The SQL aggregate view uses security-invoker permissions and is reserved for future all-time analysis; the current interface calculates summaries from its latest-1,000-report dataset.
+
+## Checks and deployment
 
 ```sh
 npm test
@@ -31,18 +108,17 @@ npm run typecheck
 npm run build
 ```
 
-## Deploy
+Tests cover report validation, aggregation, refresh races, search, saved checklists, walkthrough accessibility markup and keyboard mapping, and safe submission error messages.
 
-Import the user-created GitHub repository into Vercel as a Next.js project. Add the two environment variables before building. No separate backend deployment is needed. Confirm Supabase schema and anonymous sign-in, then run the two-device demo. A demo-only deployment works without environment variables.
+To deploy your own copy, import the repository into Vercel as a Next.js project and add the two Supabase environment variables before building. Complete the database and anonymous-sign-in setup above. No separate backend deployment is needed. Leaving both variables unset creates a demo-only deployment.
 
-## Source and scope
+## MVP boundaries and next steps
 
-Official-source summaries: [Texas State Law Library](https://guides.sll.texas.gov/landlord-tenant-law/security-deposits), reviewed December 10, 2026. Practical preparation suggestions and community reports are distinguished from legal requirements. The product provides general information, not legal advice.
+- One supported process and jurisdiction today.
+- Community reports are public and self-reported; moderation and reporting/removal tools are not yet implemented.
+- Broader rollout needs anonymous-auth abuse protection, CAPTCHA, and moderation.
+- AI extraction is **not implemented**. The structured form works without AI credentials. A future extraction flow should create a reviewable draft and require confirmation before publishing.
 
-AI extraction was intentionally omitted because no AI credentials were available. The structured submission form works independently. Future extraction must produce a reviewable draft and never publish without user confirmation.
+For an existing database created with the original setup, apply [`supabase/review-fixes.sql`](supabase/review-fixes.sql) once. Fresh projects need only the updated `setup.sql`. The review fixes are already applied to the hosted FrictionMap database.
 
-See CONTEXT.md for the preserved project handoff.
-
-## Review fixes
-
-Existing projects created with the original setup can apply `supabase/review-fixes.sql` once. Fresh projects use the updated `setup.sql` only. The fixes are already applied to the FrictionMap hosted project. Regression tests cover blank durations, invisible-only stories, normalized text, stale snapshots, and token-based search.
+See [`CONTEXT.md`](CONTEXT.md) for the development handoff and implementation history.
