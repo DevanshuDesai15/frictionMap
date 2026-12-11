@@ -14,7 +14,7 @@ registerHooks({
   },
 });
 
-const { default: HowItWorks, steps, stepForKey, iso, STATION_X } = await import('../components/how-it-works');
+const { default: HowItWorks, steps, stepForKey, iso, STATIONS, TRAVELLED } = await import('../components/how-it-works');
 
 const render = (initialStep = 0) => renderToStaticMarkup(createElement(HowItWorks, { initialStep }));
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ');
@@ -77,12 +77,21 @@ test('isometric projection is a 2:1 map view', () => {
 });
 
 test('the diorama is decorative and its marker sits on the active station', () => {
-  assert.equal(STATION_X.length, steps.length);
+  assert.equal(STATIONS.length, steps.length);
   for (let i = 0; i < steps.length; i++) {
     const html = render(i);
     assert.match(html, /<svg[^>]*aria-hidden="true"/);
-    const [x, y] = iso([STATION_X[i], 1.6, 0]);
+    const [x, y] = iso([...STATIONS[i], 0]);
     assert.ok(html.includes(`translate(${x}px, ${y}px)`), `marker at station ${i + 1}`);
-    assert.match(html, new RegExp(`stroke-dashoffset="${3 - i}"`));
+    // The travelled line reveals exactly the road covered so far.
+    assert.match(html, new RegExp(`stroke-dashoffset="${TRAVELLED[3] - TRAVELLED[i]}"`));
+  }
+});
+
+test('stations are on corners of a loop, so each leg is a straight road', () => {
+  for (let i = 1; i < STATIONS.length; i++) {
+    const [ax, ay] = STATIONS[i - 1], [bx, by] = STATIONS[i];
+    assert.ok(ax === bx || ay === by, `leg ${i}`);
+    assert.equal(Math.abs(ax - bx) + Math.abs(ay - by), TRAVELLED[i] - TRAVELLED[i - 1]);
   }
 });
