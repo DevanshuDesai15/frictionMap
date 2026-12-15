@@ -21,9 +21,9 @@ export function matchesProcess(query: string) {
  const searchable = 'security deposit recovery texas apartment renting move out';
  return query.toLowerCase().trim().split(/\s+/).every(word => searchable.includes(word));
 }
-export function validateDraft(d: Draft): string | null {
+export function validateDraft(d: Draft,count=steps.length): string | null {
  d = normalizeDraft(d);
- if (!Number.isInteger(d.step) || d.step < 0 || d.step >= steps.length) return 'Choose a valid journey step.';
+ if (!Number.isInteger(d.step) || d.step < 0 || d.step >= count) return 'Choose a valid journey step.';
  if (!Number.isInteger(d.days) || d.days < 0 || d.days > 3650) return 'Enter a whole number of days from 0 to 3650.';
  if (!['resolved','pending','unresolved'].includes(d.outcome)) return 'Choose a valid outcome.';
  if (!/[\p{L}\p{N}]/u.test(d.obstacle)) return 'Describe your experience using words, not only symbols or invisible characters.';
@@ -31,8 +31,8 @@ export function validateDraft(d: Draft): string | null {
  if (d.resolution.length > 500 || d.exception.length > 300) return 'Please shorten the resolution or exception.';
  return null;
 }
-export function aggregate(rows: Experience[]) {
+export function aggregate(rows: Experience[],count=steps.length) {
  const days = rows.map(r=>r.days).sort((a,b)=>a-b);
  const n=days.length;
- return { count:n, median:n ? (days[Math.floor((n-1)/2)]+days[Math.floor(n/2)])/2 : null, resolved:rows.filter(r=>r.outcome==='resolved').length, byStep:steps.map((_,i)=>rows.filter(r=>r.step===i).length) };
+ return { count:n, median:n ? (days[Math.floor((n-1)/2)]+days[Math.floor(n/2)])/2 : null, resolved:rows.filter(r=>r.outcome==='resolved').length, byStep:Array.from({length:count},(_,i)=>rows.filter(r=>r.step===i).length) };
 }

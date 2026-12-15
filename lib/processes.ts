@@ -1,7 +1,7 @@
 import { steps, source, type Draft } from './data';
 import { officialGuidance, publicAccounts } from './sourced-content';
 export type PublicAccount = {id:string;kind:string;title:string;step:string;summary:string;outcome:string;publisher:string;sourceTitle:string;url:string};
-export type Guide = {id:string;name:string;title:string;region:string;category:string;intro:string;scope:string;source:string;publisher:string;steps:{title:string;detail:string;url?:string}[];checklist:{id:string;label:string}[];exception:string;exceptionSource:string;accounts:readonly PublicAccount[];references:readonly {id:string;title:string;step:string;summary:string;publisher:string;reference:string;url:string}[]};
+export type Guide = {terms?:string[];reviewed?:string;id:string;name:string;title:string;region:string;category:string;intro:string;scope:string;source:string;publisher:string;steps:{title:string;detail:string;url?:string}[];checklist:{id:string;label:string}[];exception:string;exceptionSource:string;accounts:readonly PublicAccount[];references:readonly {id:string;title:string;step:string;summary:string;publisher:string;reference:string;url:string}[]};
 const repairs='https://guides.sll.texas.gov/landlord-tenant-law/requesting-repairs';
 const remedies='https://guides.sll.texas.gov/landlord-tenant-law/failure-to-repair';
 const ftc='https://consumer.ftc.gov/articles/what-do-if-youre-billed-things-you-never-got-or-you-get-unordered-products';
@@ -36,4 +36,4 @@ export function getProcess(id?:string){return processes.find(p=>p.id===id)??proc
 export function guideHref(id:string){return `/explore?process=${encodeURIComponent(id)}`;}
 export function demoStorageKey(id:string){return id===processes[0].id?'frictionmap-demo':`frictionmap-demo:${id}`;}
 export function checklistKey(id:string){return id===processes[0].id?'security-deposit':id;}
-export function reportPayload(id:string,draft:Draft){if(!processes.some(p=>p.id===id))throw new Error('Unknown process');return {...draft,process_id:id};}
+export function reportPayload(id:string,draft:Draft,guides:Guide[]=processes){if(!guides.some(p=>p.id===id))throw new Error('Unknown process');return {...draft,process_id:id};}

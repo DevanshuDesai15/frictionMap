@@ -138,3 +138,11 @@ Each guide has five journey steps, its own preparation checklist, scoped submiss
 Repair guidance comes from the Texas State Law Library; online-order guidance comes from the FTC and concerns delayed shipment/non-delivery of goods, not every return or quality dispute. Sources reviewed December 11, 2026. Summaries are general information; consult the originals for conditions and exceptions.
 
 Existing database installations: apply `supabase/multiple-processes.sql` once before deploying this version. It expands allowed process identifiers and permits authenticated users to supply `process_id`; existing reports and row-level security remain intact. Fresh installations use the updated `supabase/setup.sql`.
+
+### Supabase guide library and search
+
+After the earlier setup, run [process-library.sql](supabase/process-library.sql) once for both new and existing databases. It seeds the three original guides and links reports by guide ID. The app reads published rows on each request. Without Supabase credentials it uses the bundled demo library.
+
+To add a guide in the Supabase Table Editor, duplicate a row in `process_library`, give it a unique lowercase hyphenated ID, set `published` to false before saving, and edit its `content` JSON. Replace all text, scope, links, publisher, review date, steps, checklist, references, accounts and search terms. Use HTTPS links and match account and reference step names to journey titles. Keep checklist IDs stable. Reports use zero-based step positions, so append steps and preserve existing positions once reports exist. Set `position` for ordering and publish after review. Reload to see changes.
+
+Search runs locally. It ranks matching phrases in `terms` and words in guide and step titles, region, category and introduction. Add synonyms and common problem descriptions to improve coverage. This is lexical matching without a language model. It does not infer eligibility or generate advice.
