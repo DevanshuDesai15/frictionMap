@@ -146,3 +146,11 @@ After the earlier setup, run [process-library.sql](supabase/process-library.sql)
 To add a guide in the Supabase Table Editor, duplicate a row in `process_library`, give it a unique lowercase hyphenated ID, set `published` to false before saving, and edit its `content` JSON. Replace all text, scope, links, publisher, review date, steps, checklist, references, accounts and search terms. Use HTTPS links and match account and reference step names to journey titles. Keep checklist IDs stable. Reports use zero-based step positions, so append steps and preserve existing positions once reports exist. Set `position` for ordering and publish after review. Reload to see changes.
 
 Search runs locally. It ranks matching phrases in `terms` and words in guide and step titles, region, category and introduction. Add synonyms and common problem descriptions to improve coverage. This is lexical matching without a language model. It does not infer eligibility or generate advice.
+
+### Guide studio
+
+Run [admin.sql](supabase/admin.sql) once after the library migration. Add the production URL ending in `/admin` to Supabase Authentication → URL Configuration → Redirect URLs. Add only the intended editor’s lowercase email to `public.guide_editors` from the Supabase dashboard. A confirmed email is required. Removing that row revokes editor permissions.
+
+Open `/admin` and request a sign-in link. The studio saves new guides in private drafts. Editors share the draft list. Review checks links and required fields, then publishing inserts a new guide and removes its draft in one transaction. Existing published IDs cannot be overwritten. One publisher is used for all step references.
+
+AI generation uses Vercel AI Gateway and web search. Enable project OIDC for production or configure a server-only `AI_GATEWAY_API_KEY` locally. Generation may incur provider charges. Only the public topic goes to the AI service. Verify every proposed source and claim before publication. Enter attributed personal accounts manually.
